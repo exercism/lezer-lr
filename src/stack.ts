@@ -487,6 +487,8 @@ class SimulatedStack {
     let term = action & Action.ValueMask, depth = action >> Action.ReduceDepthShift
     if (depth == 0) {
       if (this.stack == this.start.stack) this.stack = this.stack.slice()
+      // A reduction before this one can have left entries above the base.
+      this.stack.length = this.base
       this.stack.push(this.state, 0, 0)
       this.base += 3
     } else {

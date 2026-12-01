@@ -1,7 +1,7 @@
 {
-  "name": "@lezer/lr",
-  "version": "1.4.13",
-  "description": "Incremental parser",
+  "name": "@exercism/lezer-lr",
+  "version": "1.4.1301",
+  "description": "Lezer's LR parser run-time, with a fix for a parse that never ends, used in Exercism's editor",
   "main": "dist/index.cjs",
   "type": "module",
   "exports": {
@@ -14,19 +14,32 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://code.haverbeke.berlin/lezer/lr.git"
+    "url": "git+https://github.com/exercism/lezer-lr.git"
   },
   "devDependencies": {
     "@marijn/buildtool": "^0.1.5",
-    "@types/node": "^20.6.2"
+    "@types/node": "^20.6.2",
+    "@lezer/generator": "^1.8.1"
   },
   "dependencies": {
     "@lezer/common": "^1.0.0"
   },
-  "files": ["dist"],
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
   "scripts": {
-    "test": "echo 'Tests are in @lezer/generator'",
+    "test": "node --test test/*.test.js",
     "watch": "node build.js --watch",
     "prepare": "node build.js; tsc src/constants.ts -d --outDir dist"
+  },
+  "homepage": "https://github.com/exercism/lezer-lr#readme",
+  "bugs": {
+    "url": "https://github.com/exercism/lezer-lr/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

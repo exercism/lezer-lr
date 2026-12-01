@@ -1,5 +1,38 @@
 # @lezer/lr
 
+## Exercism's fork
+
+This is Exercism's fork of [@lezer/lr](https://code.haverbeke.berlin/lezer/lr).
+Exercism's website uses it in place of `@lezer/lr`, to run the grammars in the editor on [exercism.org](https://exercism.org).
+It is published on npm as `@exercism/lezer-lr`.
+Our changes are on the `exercism` branch, and the `main` branch follows upstream.
+Below this section, the README is upstream's.
+
+The fork makes one change. In upstream's 1.4.13, `Stack.canShift` never returns for some grammars and inputs, which freezes the page. In this fork it returns.
+
+### Install and use
+
+Packages that depend on `@lezer/lr` need no change. To use the fork for all of them in a project that uses yarn, add a resolution to its `package.json`:
+
+```json
+"resolutions": {
+  "@lezer/lr": "npm:@exercism/lezer-lr@1.4.1301"
+}
+```
+
+The version starts with upstream's version (1.4.13), followed by our own two-digit release number, so that it fits the ranges that other packages ask for.
+
+### Building and testing
+
+To build and test it from a checkout, run `npm install` (which also builds it), then `npm test`.
+
+### Contributing
+
+Contributions to this fork follow the Exercism [Code of Conduct](https://exercism.org/docs/using/legal/code-of-conduct).
+Please read about how to [contribute to Exercism](https://exercism.org/docs/building).
+
+---
+
 [ [**WEBSITE**](http://lezer.codemirror.net) | [**ISSUES**](https://code.haverbeke.berlin/lezer/lezer/issues) | [**FORUM**](https://discuss.codemirror.net/c/lezer) | [**CHANGELOG**](https://code.haverbeke.berlin/lezer/lr/src/branch/main/CHANGELOG.md) ]
 
 Lezer ("reader" in Dutch, pronounced pretty much as laser) is an

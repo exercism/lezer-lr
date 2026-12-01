@@ -1,3 +1,11 @@
+## 1.4.1301 (2026-12-01)
+
+This is Exercism's first release of the fork, published as `@exercism/lezer-lr`.
+
+### Bug fixes
+
+`Stack.canShift` no longer loops forever when a reduction of an empty rule follows a reduction that takes several symbols off the stack.
+
 ## 1.4.13 (2026-11-25)
 
 ### Bug fixes
